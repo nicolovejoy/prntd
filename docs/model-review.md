@@ -20,6 +20,29 @@ A check, about every two months, of whether a better image model or design-brief
 
 ## Reviews
 
+### 2027-01-01 (second review, web search only)
+
+The code matches "What prntd uses": v4 `generate-transparent` at TURBO ($0.03), `/v1/edit` ($0.20), and `claude-sonnet-4-6` in `src/lib/ai.ts`. This run's sandbox blocked ideogram.ai, developer.ideogram.ai and dev.runway.com, so every figure below comes from search-result summaries and third-party pages. None was read on a provider's own page. Read 2027-01-01.
+
+Ideogram:
+- Ideogram 4.6 was released 2026-11-19, with native 4K and Precise Edit. https://ideogram.ai/models/4.6/ (search summary)
+- Precise Edit prices from Ideogram's pricing page, as summarised by search: Very low $0.008, Low $0.03, Medium $0.06, High $0.22 at 1K and 2K. 4K costs more (Low $0.06, Medium $0.20, High $0.60). https://ideogram.ai/pricing/ (unverified; not opened). This is the first sign the $0.20 edit price in `costFor()` may be too high. If a Low or Medium tier suits, an edit could cost $0.03 to $0.06.
+- Transparency: 4.5 and 4.6 take a `background` setting of transparent. A third-party guide says it applies to regular edits and that the high-precision edit mode rejects it. https://github.com/PoyoAPI/Ideogram-4.6-API (unverified).
+- One endpoint is deprecated: `/v1/ideogram-v3/edit`, since 2026-04-29. prntd uses `/v1/edit`, not that one. Nothing found deprecates `/v1/ideogram-v4/generate-transparent`. https://developer.ideogram.ai/ideogram-api/deprecations.md (search summary).
+
+Other image models:
+- OpenAI GPT Image 2.6 (Wikipedia gives 2026-11-04). It is first on Artificial Analysis's text-to-image board (Elo about 1266), and second on editing (1215) behind MAI-Image-2.7 (1219). https://artificialanalysis.ai/image/leaderboard/text-to-image and https://artificialanalysis.ai/image/leaderboard/editing (search summaries of the live pages). Transparent output is a preview on `gpt-image-2` via `background="transparent"`, billed by tokens ($30 per million image-output tokens). Sources disagree on whether transparency adds cost. Whether an edit keeps alpha is still unverified.
+- Google Nano Banana 3 (2026-12-08). One secondary source says it has native transparent backgrounds through the Gemini API, at about $0.034 per 1K image plus thinking tokens. Unverified, single source.
+- Alibaba Qwen-Image-3.5 (2026-12-30). Closed, API-only, RGBA output. One source says forced RGBA cannot be combined with its consistent-editing setting, so an edit would lose transparency. https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/ (unverified). That is the same gap prntd's edit turns would hit.
+- Black Forest Labs FLUX 3.1 Image (early December) and Meta Muse Image 2 ($0.01 per image, 2026-12-16): no transparency or lettering information found.
+- Recraft, Seedream, Midjourney, xAI: nothing new found.
+- Commercial terms for printed merchandise were not checked for any candidate.
+
+Claude:
+- The current family is Fable 5.2, Opus 5.6, Sonnet 5.6 and Haiku 5.5. Sonnet is $2 input and $10 output per million tokens, per third-party pricing pages that agree with each other (for example https://reflektlab.ai/blog/claude-api-pricing/). `claude-sonnet-4-6` is now two generations behind. I did not check its retirement date.
+
+Conclusion: keep Ideogram for generate and edit. Nothing found shows a rival with verified transparent edits and better lettering. Two contenders are worth a bake-off on about 20 real prompts: GPT Image 2.6 (alpha edge quality, alpha kept through an edit, token cost per image) and Nano Banana 3 (same checks). Separately, before any bake-off, read Ideogram's pricing page and the billing page: if a Precise Edit tier at $0.03 to $0.06 keeps transparency, edits get cheaper. The brief model should move: run the current Sonnet on the same 20 prompts and compare the `DesignSpec` output against `claude-sonnet-4-6` before switching.
+
 ### 2026-11-04 (first review, a Sonnet research agent, web only)
 
 Much of this came from secondary sources. Ideogram's API pricing tab renders client-side, and OpenAI's pricing section was truncated when read.
